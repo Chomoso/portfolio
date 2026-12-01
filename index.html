@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Dixon | Engineering Projects</title>
+<meta name="description" content="Maxwell Dixon, MMET student at Texas A&M. Electric vehicles, custom lithium battery packs, and hardware builds.">
+<meta property="og:title" content="Max Dixon | Engineering Projects">
+<meta property="og:description" content="Electric vehicles, custom lithium battery packs, and hardware builds.">
+<meta property="og:image" content="images/moto-sunset.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e10;--bg2:#15171a;--bg3:#1c1f23;--line:#2a2e33;
+  --text:#e9eaec;--muted:#9aa0a6;--dim:#6b7177;
+  --accent:#ff7a1a;--accent-soft:rgba(255,122,26,.12);
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(13,14,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+.logo{font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:22px;font-size:14px;color:var(--muted);overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{white-space:nowrap;transition:color .15s}
+.links a:hover{color:var(--text)}
+
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,16,.15) 0%,rgba(13,14,16,.35) 45%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:72px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.hero p{max-width:620px;margin-top:22px;font-size:clamp(17px,2vw,20px);color:#cfd2d6}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;font-size:14px;font-weight:500;border:1px solid var(--line);background:rgba(21,23,26,.7);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#111}
+.btn.primary:hover{background:#ff8d3a}
+
+section{padding:96px 0;border-top:1px solid var(--line)}
+.sec-label{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:700}
+
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:32px}
+.about-grid p{color:#c9ccd0;font-size:17px;margin-bottom:16px}
+.facts{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fact{background:var(--bg2);padding:16px 20px}
+.fact .k{font-family:var(--mono);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.fact .v{font-size:15px;margin-top:2px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:6px 11px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--bg2)}
+
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:36px}
+.card{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover img{transform:scale(1.04)}
+.card .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85));display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.card .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.card .t{font-size:19px;font-weight:700;margin-top:2px}
+
+.project-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.project-body{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:32px}
+.desc p{color:#c9ccd0;font-size:16.5px;margin-bottom:16px}
+.desc h3{font-size:13px;font-family:var(--mono);color:var(--text);text-transform:uppercase;letter-spacing:.08em;margin:28px 0 10px;font-weight:500}
+.desc ul{list-style:none;color:#c9ccd0}
+.desc li{padding-left:20px;position:relative;margin-bottom:8px}
+.desc li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--accent)}
+.challenge{margin-top:28px;padding:20px 22px;border-left:2px solid var(--accent);background:var(--bg2);border-radius:0 6px 6px 0}
+.challenge .k{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.challenge p{margin:0;color:#c9ccd0}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}
+.spec{background:var(--bg2);padding:18px 20px}
+.spec .v{font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.01em}
+.spec .v small{font-size:14px;color:var(--muted);margin-left:2px}
+.spec .k{font-size:13px;color:var(--dim);margin-top:2px}
+.spec.wide{grid-column:1/-1}
+
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:160px;gap:10px;margin-top:40px}
+.gallery figure{position:relative;overflow:hidden;border-radius:6px;cursor:zoom-in;background:var(--bg3);grid-column:span 4;grid-row:span 2}
+.gallery figure.w{grid-column:span 8}
+.gallery figure.t{grid-row:span 3}
+.gallery figure.s{grid-column:span 3}
+.gallery figure.m{grid-column:span 6}
+.gallery figure.f{grid-column:1/-1}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s,opacity .2s}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;font-size:12.5px;color:#ddd;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .2s}
+.gallery figure:hover figcaption{opacity:1}
+
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:520px;margin:16px auto 0;font-size:17px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;font-family:var(--mono);font-size:12px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,7,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted)}
+.lb button{position:absolute;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{border-color:var(--accent)}
+.lb .x{top:16px;right:16px}.lb .p{left:12px;top:50%;margin-top:-22px}.lb .nx{right:12px;top:50%;margin-top:-22px}
+
+@media (max-width:880px){
+  .about-grid,.project-body{grid-template-columns:1fr;gap:32px}
+  .gallery{grid-template-columns:repeat(6,1fr);grid-auto-rows:120px}
+  .gallery figure,.gallery figure.s{grid-column:span 3}
+  .gallery figure.w,.gallery figure.m,.gallery figure.f{grid-column:span 6}
+.gallery figure.f{grid-column:1/-1}
+  section{padding:72px 0}
+  .lb{padding:56px 8px}
+}
+@media (max-width:560px){
+  .links{display:none}
+  .specs{grid-template-columns:1fr 1fr}
+  .spec .v{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">max<span>dixon</span>engineering</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#motorbike">Motorbike</a>
+      <a href="#scorpion">Scorpion Defense</a>
+      <a href="#maxli">MaxLi</a>
+      <a href="#ebikes">E-bikes</a>
+      <a href="#speaker">Speaker</a>
+      <a href="#drone">Drone</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="images/moto-sunset.jpg" alt="Electric mini motorbike at sunset">
+  <div class="wrap">
+    <div class="eyebrow">Manufacturing &amp; Mechanical Engineering Technology · Texas A&amp;M</div>
+    <h1>Maxwell Dixon</h1>
+    <p>I build electric vehicles, custom lithium battery packs, and hardware from the ground up. Resourceful and hands-on, I find a way to get the job done with whatever tools I have.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">About</div>
+    <h2>If I can picture it, I can build it.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Manufacturing and Mechanical Engineering Technology student at Texas A&amp;M, originally from Palo Alto, California. I've been building since I was a kid. It started with a racing drone, then e-bikes, and then a full electric motorbike conversion.</p>
+        <p>In 2023 I founded <strong>MaxLi Custom Battery Build &amp; Repairs</strong>, where I design and build lithium-ion packs for e-bikes, scooters, and electric watercraft. I'm now developing <strong>Scorpion Defense</strong>, a laser-based firearms training system.</p>
+        <p>Most of my work started with limited tools and a lot of problem solving. I like projects where I own everything from the CAD model to the final weld.</p>
+        <div class="skills">
+          <span class="chip">Fusion 360</span><span class="chip">MIG welding</span><span class="chip">SMAW welding</span><span class="chip">Metal fabrication</span><span class="chip">3D printing</span><span class="chip">Li-ion pack design</span><span class="chip">Spot welding</span><span class="chip">BMS integration</span><span class="chip">Soldering &amp; wiring</span><span class="chip">Embedded electronics</span><span class="chip">Betaflight / INAV</span>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="k">Education</div><div class="v">B.S. MMET, Texas A&amp;M University · Expected May 2029</div></div>
+        <div class="fact"><div class="k">Founder</div><div class="v">MaxLi Custom Battery Build &amp; Repairs · 2023–present</div></div>
+        <div class="fact"><div class="k">Developing</div><div class="v">Scorpion Defense laser training system</div></div>
+        <div class="fact"><div class="k">Based in</div><div class="v">College Station, TX · Palo Alto, CA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label">Projects</div>
+    <h2>Selected builds</h2>
+    <div class="index">
+      <a class="card" href="#motorbike"><img src="images/moto-tracks.jpg" alt="" loading="lazy"><div class="ov"><div class="n">01</div><div class="t">Electric mini motorbike</div></div></a>
+      <a class="card" href="#scorpion"><img src="images/scorpion-hero.jpg" alt="" loading="lazy"><div class="ov"><div class="n">02</div><div class="t">Scorpion Defense</div></div></a>
+      <a class="card" href="#maxli"><img src="images/maxli-daly.jpg" alt="" loading="lazy"><div class="ov"><div class="n">03</div><div class="t">MaxLi battery packs</div></div></a>
+      <a class="card" href="#ebikes"><img src="images/ebike-pair.jpg" alt="" loading="lazy"><div class="ov"><div class="n">04</div><div class="t">Custom e-bikes</div></div></a>
+      <a class="card" href="#speaker"><img src="images/speaker-front.jpg" alt="" loading="lazy"><div class="ov"><div class="n">05</div><div class="t">Bucket Bluetooth speaker</div></div></a>
+      <a class="card" href="#drone"><img src="images/drone-field.jpg" alt="" loading="lazy"><div class="ov"><div class="n">06</div><div class="t">FPV drone</div></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="motorbike">
+  <div class="wrap">
+    <div class="project-head">
+      <div><div class="sec-label">01 · Spring 2023</div><h2>Electric mini motorbike</h2></div>
+      <div class="meta"><span class="tag">EV conversion</span><span class="tag">Welding</span><span class="tag">Battery design</span><span class="tag">Wiring</span></div>
+    </div>
+    <div class="project-body">
+      <div class="desc">
+        <p>A full electric conversion of a Go Power Sports mini bike frame originally designed for an 80cc gas engine. I removed the gas drivetrain, then designed and installed the motor mount, chain drive, battery, controller, and all of the wiring myself.</p>
+        <p>The bike started out with no rear suspension. As my fabrication skills improved, I welded and modified the frame to add a rear swingarm with coilover shocks, which turned it from a hardtail into a bike that can handle real terrain.</p>
+        <h3>Custom switch panel</h3>
+        <ul>
+          <li>Main power on/off</li>
+          <li>Low, medium, and high power modes</li>
+          <li>Reverse</li>
+          <li>Display on/off</li>
+          <li>Regenerative braking</li>
+        </ul>
+        <div class="challenge">
+          <div class="k">Hardest problem</div>
+          <p>Mounting the motor to the frame needed precisely placed holes, and all I had was a drill and an angle grinder. I built my own makeshift template to locate and drill the mounting holes accurately.</p>
+        </div>
+      </div>
+      <div class="specs">
+        <div class="spec"><div class="v">8,000<small>W</small></div><div class="k">Motor power</div></div>
+        <div class="spec"><div class="v">55<small>mph</small></div><div class="k">Top speed</div></div>
+        <div class="spec"><div class="v">40<small>mi</small></div><div class="k">Range</div></div>
+        <div class="spec"><div class="v">72<small>V</small></div><div class="k">System voltage</div></div>
+        <div class="spec"><div class="v">40<small>Ah</small></div><div class="k">Custom 18650 pack</div></div>
+        <div class="spec"><div class="v">$1,500</div><div class="k">Total build cost</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="w"><img src="images/moto-tracks.jpg" alt="Finished motorbike on railroad tracks" loading="lazy"><figcaption>Final version with welded rear swingarm and suspension</figcaption></figure>
+      <figure><img src="images/moto-rider.jpg" alt="Riding the motorbike at sunset" loading="lazy"><figcaption>On the road</figcaption></figure>
+      <figure class="m"><img src="images/moto-hero.jpg" alt="Motorbike side profile on gravel" loading="lazy"><figcaption>Side profile</figcaption></figure>
+      <figure class="m"><img src="images/moto-sf.jpg" alt="Motorbike in front of the San Francisco skyline" loading="lazy"><figcaption>First version, San Francisco</figcaption></figure>
+      <figure class="w"><img src="images/moto-build.jpg" alt="Motorbike mid-build in the garage" loading="lazy"><figcaption>Mid-build: motor mounted, wiring in progress</figcaption></figure>
+      <figure><img src="images/moto-night.jpg" alt="First version of the motorbike at night" loading="lazy"><figcaption>First version, before the suspension upgrade</figcaption></figure>
+      <figure class="s t"><img src="images/moto-motor.jpg" alt="8kW motor clamped for fitting" loading="lazy"><figcaption>Fitting the 8 kW motor</figcaption></figure>
+      <figure class="s t"><img src="images/moto-sprocket.jpg" alt="Drilled rear sprocket" loading="lazy"><figcaption>Drilling the rear sprocket</figcaption></figure>
+      <figure class="s t"><img src="images/moto-switches.jpg" alt="Custom toggle switch panel" loading="lazy"><figcaption>Custom switch panel</figcaption></figure>
+      <figure class="s t"><img src="images/moto-battery.jpg" alt="72V battery pack" loading="lazy"><figcaption>72 V battery pack</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="scorpion">
+  <div class="wrap">
+    <div class="project-head">
+      <div><div class="sec-label">02 · In development</div><h2>Scorpion Defense laser trainer</h2></div>
+      <div class="meta"><span class="tag">Product design</span><span class="tag">Fusion 360</span><span class="tag">3D printing</span><span class="tag">Electronics</span></div>
+    </div>
+    <div class="project-body">
+      <div class="desc">
+        <p>A laser-based firearms training system for practicing accuracy and reaction time without live ammunition. I'm developing it as a product, starting from a working prototype.</p>
+        <p>The system uses a replica pistol that I designed and assembled. It fires a laser and gives haptic feedback when the trigger is pulled. Light-sensing targets register each hit and light up to show the result. A companion app connects to the pistol and targets to run different game modes and track performance.</p>
+        <h3>What the app tracks</h3>
+        <ul>
+          <li>Ammo capacity</li>
+          <li>Hits and misses</li>
+          <li>Reaction time</li>
+        </ul>
+      </div>
+      <div class="specs">
+        <div class="spec wide"><div class="v">Prototype</div><div class="k">Current stage</div></div>
+        <div class="spec"><div class="v">5</div><div class="k">Targets in the current set</div></div>
+        <div class="spec"><div class="v">360°</div><div class="k">Hit-sensing targets</div></div>
+        <div class="spec wide"><div class="v" style="font-size:18px">Pistol · Targets · App</div><div class="k">System components, all self-designed</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="w t"><img src="images/scorpion-hero.jpg" alt="Laser pistol with lit targets" loading="lazy"><figcaption>Pistol and target set</figcaption></figure>
+      <figure class="t"><img src="images/scorpion-single.jpg" alt="Single target lit red" loading="lazy"><figcaption>Target lit up</figcaption></figure>
+      <figure class="m"><img src="images/scorpion-targets.jpg" alt="Five targets lit in magenta" loading="lazy"><figcaption>Five-target layout</figcaption></figure>
+      <figure class="m"><img src="images/scorpion-pistol.jpg" alt="3D-printed replica training pistol" loading="lazy"><figcaption>Replica training pistol</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="maxli">
+  <div class="wrap">
+    <div class="project-head">
+      <div><div class="sec-label">03 · 2023–present</div><h2>MaxLi Custom Battery Build &amp; Repairs</h2></div>
+      <div class="meta"><span class="tag">Business</span><span class="tag">Li-ion packs</span><span class="tag">Spot welding</span><span class="tag">BMS</span></div>
+    </div>
+    <div class="project-body">
+      <div class="desc">
+        <p>I founded MaxLi to design, build, and repair custom lithium-ion battery packs. Each pack is built to the customer's voltage, capacity, and size requirements, from small e-bike packs up to high-current 72 V systems.</p>
+        <h3>Build process</h3>
+        <ul>
+          <li>Cell selection, mostly EVE INR18650-33V and Samsung 50E</li>
+          <li>Series-parallel layout designed to fit the vehicle</li>
+          <li>Spot-welded nickel bus connections</li>
+          <li>BMS on every pack for balancing and protection</li>
+          <li>Road-tested on my own vehicles before delivery</li>
+        </ul>
+        <h3>Applications</h3>
+        <ul>
+          <li>E-bikes</li>
+          <li>Electric scooters</li>
+          <li>Electric watercraft</li>
+        </ul>
+      </div>
+      <div class="specs">
+        <div class="spec"><div class="v">20+</div><div class="k">Packs built</div></div>
+        <div class="spec"><div class="v">20+</div><div class="k">Customers</div></div>
+        <div class="spec"><div class="v">3</div><div class="k">Vehicle types</div></div>
+        <div class="spec"><div class="v">Any</div><div class="k">Voltage, built to spec</div></div>
+        <div class="spec wide"><div class="v" style="font-size:18px">Design · Build · Repair</div><div class="k">Services offered</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="m"><img src="images/maxli-daly.jpg" alt="20S 72V pack with Daly smart BMS" loading="lazy"><figcaption>20S 72 V pack with 100 A smart BMS</figcaption></figure>
+      <figure class="m"><img src="images/maxli-eve.jpg" alt="EVE cell pack under assembly" loading="lazy"><figcaption>EVE cell pack mid-assembly</figcaption></figure>
+      <figure class="s t"><img src="images/maxli-nickel.jpg" alt="Large pack with nickel strips spot welded" loading="lazy"><figcaption>Spot-welded nickel bus strips</figcaption></figure>
+      <figure class="s t"><img src="images/maxli-20s.jpg" alt="20S pack with BMS and Anderson connector" loading="lazy"><figcaption>20S pack with 80 A BMS</figcaption></figure>
+      <figure class="s t"><img src="images/maxli-wrapped.jpg" alt="Finished pack wrapped for installation" loading="lazy"><figcaption>Finished and wrapped</figcaption></figure>
+      <figure class="s t"><img src="images/maxli-seat.jpg" alt="Custom pack fitted inside a vehicle shell" loading="lazy"><figcaption>Custom-shaped pack fitted inside a vehicle shell</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ebikes">
+  <div class="wrap">
+    <div class="project-head">
+      <div><div class="sec-label">04 · Six builds</div><h2>Custom e-bikes</h2></div>
+      <div class="meta"><span class="tag">Hub motor</span><span class="tag">Mid-drive</span><span class="tag">Battery design</span></div>
+    </div>
+    <div class="project-body">
+      <div class="desc">
+        <p>I've built six e-bikes, each one teaching me something the last one didn't. These builds are where I learned battery design, motor controllers, and drivetrain tradeoffs.</p>
+        <h3>First build</h3>
+        <p>My first e-bike: a 48 V, 1,000 W rear hub motor conversion powered by a 20 Ah battery I built myself.</p>
+        <h3>Full-suspension mid-drive</h3>
+        <p>Built after the mini motorbike. A full-suspension mountain bike with a 48 V mid-drive motor. On this build I explored using an internally geared hub for smoother shifting under motor load.</p>
+      </div>
+      <div class="specs">
+        <div class="spec"><div class="v">6</div><div class="k">E-bikes built</div></div>
+        <div class="spec"><div class="v">48<small>V</small></div><div class="k">System voltage</div></div>
+        <div class="spec"><div class="v">1,000<small>W</small></div><div class="k">First build, hub motor</div></div>
+        <div class="spec"><div class="v">20<small>Ah</small></div><div class="k">Self-built battery</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="w t"><img src="images/ebike-pair.jpg" alt="Two e-bikes on a hilltop" loading="lazy"><figcaption>Out on the trails</figcaption></figure>
+      <figure class="t"><img src="images/ebike-purple.jpg" alt="First e-bike with rear hub motor" loading="lazy"><figcaption>First build: 48 V 1,000 W hub motor</figcaption></figure>
+      <figure class="f t"><img src="images/ebike-red.jpg" alt="Full-suspension mid-drive e-bike" loading="lazy" style="object-position:center 55%"><figcaption>Full-suspension mid-drive build</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="speaker">
+  <div class="wrap">
+    <div class="project-head">
+      <div><div class="sec-label">05 · 2026</div><h2>Bucket Bluetooth speaker</h2></div>
+      <div class="meta"><span class="tag">Fusion 360</span><span class="tag">3D printing</span><span class="tag">Audio</span><span class="tag">Battery design</span></div>
+    </div>
+    <div class="project-body">
+      <div class="desc">
+        <p>A portable, battery-powered Bluetooth speaker built into a 5-gallon bucket. A subwoofer fires up through the lid, and two coaxial speakers on the sides handle the mid and high frequencies.</p>
+        <p>I designed the speaker mounting rings in Fusion 360 to match the curve of the bucket wall, then 3D printed them so each driver seals flush. It runs on a 12 V pack I built with its own BMS.</p>
+      </div>
+      <div class="specs">
+        <div class="spec"><div class="v">200<small>W</small></div><div class="k">Subwoofer</div></div>
+        <div class="spec"><div class="v">2×100<small>W</small></div><div class="k">Coaxial speakers</div></div>
+        <div class="spec"><div class="v">4×100<small>W</small></div><div class="k">Bluetooth amp</div></div>
+        <div class="spec"><div class="v">20<small>Ah</small></div><div class="k">12 V 3S6P pack with BMS</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="t"><img src="images/speaker-front.jpg" alt="Bucket speaker with side coaxial speakers" loading="lazy"><figcaption>Finished speaker</figcaption></figure>
+      <figure class="t"><img src="images/speaker-sub.jpg" alt="Subwoofer mounted in the bucket lid" loading="lazy"><figcaption>Subwoofer in a printed lid ring</figcaption></figure>
+      <figure class="t"><img src="images/speaker-carry.jpg" alt="Carrying the bucket speaker" loading="lazy"><figcaption>Fully portable</figcaption></figure>
+      <figure class="w"><img src="images/speaker-cad.jpg" alt="Fusion 360 model of curved coaxial mount" loading="lazy"><figcaption>Fusion 360: curved coaxial mount</figcaption></figure>
+      <figure><img src="images/speaker-print.jpg" alt="Mount being 3D printed" loading="lazy"><figcaption>Printing the mounts</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="drone">
+  <div class="wrap">
+    <div class="project-head">
+      <div><div class="sec-label">06 · 2021</div><h2>FPV drone</h2></div>
+      <div class="meta"><span class="tag">Betaflight</span><span class="tag">GPS</span><span class="tag">Electronics</span></div>
+    </div>
+    <div class="project-body">
+      <div class="desc">
+        <p>The project that started it all. An FPV drone built on a GEPRC carbon fiber frame. I researched and selected every component myself to get the best efficiency and flight time.</p>
+        <p>I configured the flight controller in Betaflight and set up GPS rescue, so the drone can fly itself home if signal is lost. That experience led to my later work with INAV and a long-range autonomous plane.</p>
+      </div>
+      <div class="specs">
+        <div class="spec wide"><div class="v" style="font-size:18px">GEPRC carbon fiber</div><div class="k">Frame</div></div>
+        <div class="spec"><div class="v" style="font-size:18px">Betaflight</div><div class="k">Flight firmware</div></div>
+        <div class="spec"><div class="v" style="font-size:18px">GPS rescue</div><div class="k">Auto return-to-home</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="w t"><img src="images/drone-field.jpg" alt="Drone with radio and goggles in the field" loading="lazy"><figcaption>Field setup: drone, radio, and FPV goggles</figcaption></figure>
+      <figure class="t"><img src="images/drone-bench.jpg" alt="Drone assembled on the bench" loading="lazy"><figcaption>Bench assembly</figcaption></figure>
+      <figure class="w"><img src="images/drone-first.jpg" alt="First flight day" loading="lazy" style="object-position:center 35%"><figcaption>First flight day, 2021</figcaption></figure>
+      <figure><img src="images/drone-pack.jpg" alt="Drone battery pack" loading="lazy"><figcaption>Flight battery</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-label">Contact</div>
+    <h2>Let's build something.</h2>
+    <p>I'm looking for internships and hands-on engineering work. Reach out by email or connect with me on LinkedIn.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:maxdixon592@gmail.com">maxdixon592@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/maxwell-dixon-3650ba383/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Maxwell Dixon</span><span>maxdixonengineering.com</span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="p" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="nx" aria-label="Next">›</button>
+  <div class="cap"></div>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),img=lb.querySelector('img'),cap=lb.querySelector('.cap'),set=[],i=0;
+  function show(){var f=set[i];img.src=f.querySelector('img').src;img.alt=f.querySelector('img').alt;var c=f.querySelector('figcaption');cap.textContent=(c?c.textContent:'')+'  ·  '+(i+1)+' / '+set.length;}
+  document.querySelectorAll('.gallery figure').forEach(function(f){
+    f.addEventListener('click',function(){set=[].slice.call(f.parentNode.querySelectorAll('figure'));i=set.indexOf(f);show();lb.classList.add('on');document.body.style.overflow='hidden';});
+  });
+  function close(){lb.classList.remove('on');document.body.style.overflow='';}
+  function step(d){i=(i+d+set.length)%set.length;show();}
+  lb.querySelector('.x').onclick=close;
+  lb.querySelector('.p').onclick=function(e){e.stopPropagation();step(-1)};
+  lb.querySelector('.nx').onclick=function(e){e.stopPropagation();step(1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+})();
+</script>
+</body>
+</html>
